@@ -8,13 +8,98 @@ import LiveEditor from './LiveEditor';
 import V2Page from './V2Page';
 import ProjectDashboard from './features/dashboard/ProjectDashboard';
 
+function HeroArt() {
+  return (
+    <div className="hero-art" aria-hidden="true">
+      <motion.svg
+        className="hero-art-left"
+        viewBox="0 0 220 220"
+        fill="none"
+        animate={{ y: [0, -10, 0], rotate: [0, 4, 0] }}
+        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        <rect x="24" y="24" width="128" height="128" rx="28" fill="#FAEDCD" stroke="#080808" strokeWidth="2.5" />
+        <circle cx="88" cy="88" r="42" fill="#FFFFFF" stroke="#080808" strokeWidth="2.5" />
+        <circle cx="88" cy="88" r="64" stroke="#080808" strokeWidth="1.8" strokeDasharray="6 6" />
+        <path d="M168 36 L174 52 L190 58 L174 64 L168 80 L162 64 L146 58 L162 52 Z" fill="#FAEDCD" stroke="#080808" strokeWidth="2" />
+      </motion.svg>
+
+      <motion.svg
+        className="hero-art-right"
+        viewBox="0 0 240 240"
+        fill="none"
+        animate={{ y: [0, 12, 0], rotate: [0, -5, 0] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        <path d="M40 164 A80 80 0 0 1 200 164 Z" fill="#FFFFFF" stroke="#080808" strokeWidth="2.5" />
+        <path d="M68 164 A52 52 0 0 1 172 164 Z" fill="#FAEDCD" stroke="#080808" strokeWidth="2.5" />
+        <rect x="116" y="28" width="64" height="64" rx="14" transform="rotate(15 116 28)" fill="#FAEDCD" stroke="#080808" strokeWidth="2.5" />
+        <circle cx="62" cy="64" r="16" fill="#FFFFFF" stroke="#080808" strokeWidth="2.5" />
+        <path d="M38 192 Q78 176 118 192 T198 192" stroke="#080808" strokeWidth="2.5" strokeLinecap="round" />
+      </motion.svg>
+    </div>
+  );
+}
+
+const MARQUEE_ITEMS = [
+  'WHATSAPP-FIRST',
+  'INSTANT PREVIEWS',
+  'VERSION ROLLBACK',
+  'INR BILLING',
+  'CUSTOM DOMAINS',
+  'ZERO MIX-UPS'
+];
+
+function EditorialMarquee() {
+  const repeated = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+  return (
+    <div className="art-marquee" aria-hidden="true">
+      <div className="art-marquee-track">
+        {repeated.map((label, idx) => (
+          <span className="art-marquee-item" key={`${label}-${idx}`}>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+              <path d="M8 0 L10 6 L16 8 L10 10 L8 16 L6 10 L0 8 L6 6 Z" fill="#E76F51" stroke="#080808" strokeWidth="1.2" />
+            </svg>
+            <span>{label}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function StudioSeal() {
+  return (
+    <div className="studio-seal" aria-hidden="true">
+      <motion.svg
+        viewBox="0 0 140 140"
+        width="96"
+        height="96"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+      >
+        <defs>
+          <path id="sealCircle" d="M 70,70 m -48,0 a 48,48 0 1,1 96,0 a 48,48 0 1,1 -96,0" />
+        </defs>
+        <circle cx="70" cy="70" r="64" fill="#FAEDCD" stroke="#080808" strokeWidth="2" />
+        <circle cx="70" cy="70" r="34" fill="#FFFFFF" stroke="#080808" strokeWidth="1.8" />
+        <text fill="#080808" fontSize="10.2" fontWeight="800" fontFamily="DM Mono, monospace" letterSpacing="2.4">
+          <textPath href="#sealCircle">BUILT ON WHATSAPP · LIVE IN INDIA · </textPath>
+        </text>
+      </motion.svg>
+      <svg className="studio-seal-core" viewBox="0 0 28 28" width="24" height="24" fill="none">
+        <path d="M14 2 L17.5 10.5 L26 14 L17.5 17.5 L14 26 L10.5 17.5 L2 14 L10.5 10.5 Z" fill="#E76F51" stroke="#080808" strokeWidth="1.8" />
+      </svg>
+    </div>
+  );
+}
+
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 90, damping: 18 } }
 };
 
-function TypingNeptor() {
-  const word = 'Neptor....!';
+function TypingText({ word, className, caretClassName = 'prompt-caret', ariaLabel, ariaHidden = false }) {
   const [count, setCount] = useState(0);
   const [deleting, setDeleting] = useState(false);
 
@@ -30,12 +115,12 @@ function TypingNeptor() {
     }, delay);
 
     return () => clearTimeout(timer);
-  }, [count, deleting]);
+  }, [count, deleting, word.length]);
 
   return (
-    <div className="prompt-brand" aria-label="Neptor">
+    <div className={className} aria-label={ariaLabel} aria-hidden={ariaHidden || undefined}>
       <span aria-hidden="true">{word.slice(0, count)}</span>
-      <span className="prompt-caret" aria-hidden="true" />
+      <span className={caretClassName} aria-hidden="true" />
     </div>
   );
 }
@@ -113,24 +198,24 @@ function Nav({ page, setPage }) {
 
 const SHOWCASE_DATA = {
   'Local Business': [
-    { title: 'Chai & Co. Café', tag: 'Food & Beverage', desc: 'Neighborhood café with daily menu updates via WhatsApp.', color: '#FF8552', img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80' },
-    { title: 'Veda Organics', tag: 'Retail Store', desc: 'Local organic grocer with location & timings.', color: '#FFDA79', img: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=80' },
-    { title: 'FitPulse Studio', tag: 'Fitness', desc: 'Boutique gym with batch schedules & enquiry form.', color: '#BAE6FD', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80' }
+    { title: 'Chai & Co. Café', tag: 'Food & Beverage', desc: 'Neighborhood café with daily menu updates via WhatsApp.', color: '#FFFFFF', img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80' },
+    { title: 'Veda Organics', tag: 'Retail Store', desc: 'Local organic grocer with location & timings.', color: '#E76F51', img: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=80' },
+    { title: 'FitPulse Studio', tag: 'Fitness', desc: 'Boutique gym with batch schedules & enquiry form.', color: '#FAEDCD', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80' }
   ],
   'Service Providers': [
-    { title: 'Dr. Mehta Dental', tag: 'Clinic', desc: 'Appointment booking, services & Google Maps.', color: '#FFDA79', img: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=80' },
-    { title: 'Kiran Legal', tag: 'Advisory', desc: 'Clean consultation booking & practice areas.', color: '#FFDA79', img: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=700&q=80' },
-    { title: 'SparkHome Fix', tag: 'Home Services', desc: 'Instant WhatsApp lead capture & service areas.', color: '#BAE6FD', img: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80' }
+    { title: 'Dr. Mehta Dental', tag: 'Clinic', desc: 'Appointment booking, services & Google Maps.', color: '#FFFFFF', img: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=80' },
+    { title: 'Kiran Legal', tag: 'Advisory', desc: 'Clean consultation booking & practice areas.', color: '#E76F51', img: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=700&q=80' },
+    { title: 'SparkHome Fix', tag: 'Home Services', desc: 'Instant WhatsApp lead capture & service areas.', color: '#FAEDCD', img: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80' }
   ],
   Creators: [
-    { title: 'Aarav Studio', tag: 'Photography', desc: 'Portfolio gallery with custom domain & SSL.', color: '#BAE6FD', img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80' },
-    { title: 'Riya Designs', tag: 'Freelancer', desc: 'Case studies, testimonials & contact form.', color: '#FFDA79', img: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=700&q=80' },
-    { title: 'SoundCraft', tag: 'Audio', desc: 'Creator showcase with embedded reels.', color: '#FFDA79', img: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=700&q=80' }
+    { title: 'Aarav Studio', tag: 'Photography', desc: 'Portfolio gallery with custom domain & SSL.', color: '#E76F51', img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80' },
+    { title: 'Riya Designs', tag: 'Freelancer', desc: 'Case studies, testimonials & contact form.', color: '#FFFFFF', img: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=700&q=80' },
+    { title: 'SoundCraft', tag: 'Audio', desc: 'Creator showcase with embedded reels.', color: '#FAEDCD', img: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=700&q=80' }
   ],
   Agencies: [
-    { title: 'PixelCraft', tag: 'Digital Agency', desc: 'Multi-client workspaces with isolated contexts.', color: '#FFDA79', img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80' },
-    { title: 'GrowthLab', tag: 'Marketing', desc: 'Client landing pages with version history.', color: '#BAE6FD', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80' },
-    { title: 'BrandMint', tag: 'Studio', desc: 'Fast client previews & explicit approval flow.', color: '#FFDA79', img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80' }
+    { title: 'PixelCraft', tag: 'Digital Agency', desc: 'Multi-client workspaces with isolated contexts.', color: '#FFFFFF', img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80' },
+    { title: 'GrowthLab', tag: 'Marketing', desc: 'Client landing pages with version history.', color: '#E76F51', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80' },
+    { title: 'BrandMint', tag: 'Studio', desc: 'Fast client previews & explicit approval flow.', color: '#FAEDCD', img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80' }
   ]
 };
 
@@ -181,12 +266,13 @@ export default function App() {
         {page === 'editor' ? <LiveEditor onHome={() => setPage('home')} /> : (
           <>
             <section className="hero">
+              <HeroArt />
               <div className="container hero-inner">
                 <div className="hero-badge">AI-powered website creation for India</div>
                 <h1>Build on the web.<br />Update on WhatsApp.</h1>
                 <p className="hero-sub">Create, manage, and publish professional websites through conversational instructions—built for Indian businesses, freelancers, and agencies.</p>
                 <div className="prompt-stage" id="hero-prompt">
-                  <TypingNeptor />
+                  <TypingText word="Neptor....!" className="prompt-brand" ariaLabel="Neptor" />
                   <form className="prompt-box" onSubmit={(e) => { e.preventDefault(); if (prompt.trim()) setSubmittedPrompt(prompt.trim()); }}>
                     <textarea
                       rows={3}
@@ -215,13 +301,16 @@ export default function App() {
               </div>
               <div className="hero-wave" aria-hidden="true">
                 <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-                  <motion.path fill="#F2F3F5" animate={{ d: ['M0,40 C320,95 620,0 960,52 C1180,84 1340,24 1440,38 L1440,90 L0,90 Z', 'M0,55 C360,10 680,88 1020,30 C1220,5 1360,65 1440,48 L1440,90 L0,90 Z', 'M0,40 C320,95 620,0 960,52 C1180,84 1340,24 1440,38 L1440,90 L0,90 Z'] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }} />
+                  <motion.path fill="#FAF3EA" animate={{ d: ['M0,40 C320,95 620,0 960,52 C1180,84 1340,24 1440,38 L1440,90 L0,90 Z', 'M0,55 C360,10 680,88 1020,30 C1220,5 1360,65 1440,48 L1440,90 L0,90 Z', 'M0,40 C320,95 620,0 960,52 C1180,84 1340,24 1440,38 L1440,90 L0,90 Z'] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }} />
                 </svg>
               </div>
             </section>
 
+            <EditorialMarquee />
+
             <section className="showcase-section" id="product">
               <div className="container">
+                <div className="showcase-eyebrow"><span>CURATED TEMPLATES · LIVE WHATSAPP SYNC</span></div>
                 <div className="category-pills">
                   {Object.keys(SHOWCASE_DATA).map((cat) => (
                     <button key={cat} className={category === cat ? 'cat-pill active' : 'cat-pill'} onClick={() => setCategory(cat)}>{cat}</button>
@@ -229,8 +318,9 @@ export default function App() {
                 </div>
                 <AnimatePresence mode="wait">
                   <motion.div key={category} className="showcase-grid" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
-                    {SHOWCASE_DATA[category].map((item) => (
+                    {SHOWCASE_DATA[category].map((item, idx) => (
                       <div className="showcase-card" key={item.title}>
+                        <span className="card-proof-index" aria-hidden="true">0{idx + 1}</span>
                         <div className="showcase-thumb" style={{ background: item.color }}>
                           <img src={item.img} alt={item.title} loading="lazy" />
                         </div>
@@ -249,15 +339,21 @@ export default function App() {
                   return (
                     <motion.div key={feat.title} className={i % 2 === 1 ? 'feature-row reverse' : 'feature-row'} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
                       <div className="feature-text">
-                        <div className="feature-icon-badge"><Icon size={18} /></div>
+                        <div className="feature-meta-row">
+                          <div className="feature-icon-badge"><Icon size={18} /></div>
+                          <span className="feature-step-num">0{i + 1}</span>
+                        </div>
                         <h2><ScrollWrite text={feat.title} /></h2>
                         <p><ScrollWrite text={feat.desc} startOffset="start 92%" endOffset="start 50%" /></p>
                         <a href="#hero-prompt" className="feature-cta">{feat.cta} <ArrowUpRight size={15} /></a>
                       </div>
                       <div className="feature-visual">
-                        <div className="mockup-card">
-                          <div className="mockup-head"><span>{feat.mockupTitle}</span><span className="mockup-pill">{feat.mockupBadge}</span></div>
-                          <div className="mockup-list">{feat.items.map((line) => <div className="mockup-item" key={line}><Check size={14} /> <span>{line}</span></div>)}</div>
+                        <div className="mockup-stage">
+                          <div className="mockup-backdrop" aria-hidden="true" />
+                          <div className="mockup-card">
+                            <div className="mockup-head"><span>{feat.mockupTitle}</span><span className="mockup-pill">{feat.mockupBadge}</span></div>
+                            <div className="mockup-list">{feat.items.map((line) => <div className="mockup-item" key={line}><Check size={14} /> <span>{line}</span></div>)}</div>
+                          </div>
                         </div>
                       </div>
                     </motion.div>
@@ -268,9 +364,12 @@ export default function App() {
 
             <section className="customers-section" id="customers">
               <div className="container">
-                <div className="section-center-head">
-                  <h2><ScrollWrite text="Built with Neptor." /></h2>
-                  <p><ScrollWrite text="Explore live client websites created and updated through WhatsApp." startOffset="start 92%" endOffset="start 50%" /></p>
+                <div className="customers-head-wrap">
+                  <div className="section-center-head">
+                    <h2><ScrollWrite text="Built with Neptor." /></h2>
+                    <p><ScrollWrite text="Explore live client websites created and updated through WhatsApp." startOffset="start 92%" endOffset="start 50%" /></p>
+                  </div>
+                  <StudioSeal />
                 </div>
                 <div className="customers-grid">
                   {[
@@ -281,7 +380,7 @@ export default function App() {
                   ].map((c) => (
                     <div className="customer-card" key={c.name}>
                       <div className="customer-meta">
-                        <span className="customer-tag">{c.type} · {c.city}</span>
+                        <span className="customer-tag"><span className="live-dot" aria-hidden="true" /> {c.type} · {c.city}</span>
                         <h3>{c.name}</h3>
                       </div>
                       <a className="customer-link" href={c.url} target="_blank" rel="noopener noreferrer">
@@ -320,6 +419,18 @@ export default function App() {
             </section>
 
             <section className="final-cta" id="community">
+              <motion.svg
+                className="cta-art-rings"
+                viewBox="0 0 600 600"
+                fill="none"
+                aria-hidden="true"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+              >
+                <circle cx="300" cy="300" r="260" stroke="#080808" strokeWidth="1.5" strokeDasharray="10 12" />
+                <circle cx="300" cy="300" r="200" stroke="#080808" strokeWidth="1.5" strokeDasharray="4 10" />
+                <circle cx="300" cy="300" r="140" stroke="#080808" strokeWidth="1.2" />
+              </motion.svg>
               <div className="container final-cta-inner">
                 <h2>
                   <ScrollWrite text="So, what do you" startOffset="start 96%" endOffset="end 92%" />
@@ -349,7 +460,7 @@ export default function App() {
               <span>© 2026 Neptor. All rights reserved.</span>
             </div>
           </div>
-          <div className="footer-giant" aria-hidden="true">neptor</div>
+          <TypingText word="neptor....." className="footer-giant" caretClassName="footer-caret" ariaHidden />
         </footer>
       )}
       <a className="wa-float" href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">

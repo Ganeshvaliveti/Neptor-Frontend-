@@ -10,8 +10,8 @@ import { useThemeMode } from './stores/themeStore';
 import ThemeToggle from './components/ui/ThemeToggle';
 
 const IDE_THEMES = {
-  'Neptor Studio': { bg: '#F2F3F5', sidebar: '#FFDA79', editor: '#FFFFFF', panel: '#FFFFFF', border: '#080808', text: '#080808', muted: '#555555', accent: '#FF8552' },
-  'Midnight Black': { bg: '#080808', sidebar: '#111111', editor: '#141414', panel: '#181818', border: '#292929', text: '#F5F5F5', muted: '#999999', accent: '#FFDA79' },
+  'Neptor Studio': { bg: '#FAF3EA', sidebar: '#E76F51', editor: '#FFFFFF', panel: '#FFFFFF', border: '#080808', text: '#080808', muted: '#555555', accent: '#FFFFFF' },
+  'Midnight Black': { bg: '#080808', sidebar: '#111111', editor: '#141414', panel: '#181818', border: '#292929', text: '#F5F5F5', muted: '#999999', accent: '#FFFFFF' },
   'VS Code Dark+': { bg: '#1E1E1E', sidebar: '#252526', editor: '#1E1E1E', panel: '#2D2D30', border: '#3E3E42', text: '#D4D4D4', muted: '#858585', accent: '#BAE6FD' },
   'Minimal White': { bg: '#FFFFFF', sidebar: '#F5F5F5', editor: '#FFFFFF', panel: '#FAFAFA', border: '#080808', text: '#080808', muted: '#666666', accent: '#FF8552' }
 };
@@ -67,13 +67,16 @@ body {
 .links a { color: #080808; text-decoration: none; }
 .hero {
   padding: 48px 6vw;
-  background: #FFDA79;
+  background: #E76F51;
+  color: #080808;
   border-bottom: 2px solid #080808;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 28px;
   align-items: center;
 }
+.hero .badge { color: #080808; background: #FFFFFF; }
+.hero p { color: #18181B; }
 .hero-img {
   width: 100%;
   height: 240px;
