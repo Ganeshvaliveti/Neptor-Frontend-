@@ -1,0 +1,65 @@
+/* Neptor Live Editor — Theme Tokens (Dark & Light) */
+[data-theme="dark"] {
+  --bg-app: #0B0B0C;
+  --bg-panel: #111113;
+  --bg-elevated: #18181B;
+  --bg-hover: #1F1F23;
+  --border: #26262B;
+  --border-strong: #3A3A42;
+  --text: #F5F5F4;
+  --text-muted: #A1A1AA;
+  --text-faint: #6B6B73;
+  --accent: #FFDA79;
+  --accent-ink: #080808;
+  --action: #FF8552;
+  --info: #BAE6FD;
+  --success: #4ADE80;
+  --warn: #FBBF24;
+  --danger: #F87171;
+  --shadow-offset: 3px 3px 0 #000000;
+}
+
+[data-theme="light"] {
+  --bg-app: #FAF7F0;
+  --bg-panel: #FFFFFF;
+  --bg-elevated: #F3EFE6;
+  --bg-hover: #ECE7DA;
+  --border: #E4DFD2;
+  --border-strong: #080808;
+  --text: #080808;
+  --text-muted: #5B5B62;
+  --text-faint: #8E8E96;
+  --accent: #FFDA79;
+  --accent-ink: #080808;
+  --action: #FF8552;
+  --info: #BAE6FD;
+  --success: #16A34A;
+  --warn: #D97706;
+  --danger: #DC2626;
+  --shadow-offset: 3px 3px 0 #080808;
+}
+
+.neptor-ide-shell {
+  background: var(--bg-app);
+  color: var(--text);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.neptor-ide-shell *:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.neptor-btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 2px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: var(--shadow-offset);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.neptor-btn-primary:hover:not(:disabled) { transform: translate(-1px, -1px); }
+.neptor-btn-primary:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+.neptor-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
